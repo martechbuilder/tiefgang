@@ -1,4 +1,4 @@
-const CACHE = "tiefgang-202611300908";
+const CACHE = "tiefgang-202611301053";
 const CORE = ["./", "./index.html", "./content.js", "./manifest.json",
   "./icons/icon-nacht-180.png", "./icons/icon-glas-180.png", "./icons/icon-hell-180.png", "./icons/icon-getoent-180.png",
   "./icons/preview-nacht.png", "./icons/preview-glas.svg", "./icons/preview-hell.svg", "./icons/preview-getoent.svg",
@@ -26,7 +26,9 @@ self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-function putCache(req, res) { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }
+// Umgeleitete Antworten neu verpacken, sonst zeigt Safari "Seite kann nicht geöffnet werden"
+function clean(res) { return res && res.redirected ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers }) : res; }
+function putCache(req, res) { res = clean(res); if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }
 
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -43,7 +45,7 @@ self.addEventListener("fetch", e => {
       let done = false;
       const fallback = () => caches.match(req).then(h => h || caches.match("./index.html")).then(h => { if (!done && h) { done = true; resolve(h); } });
       const t = setTimeout(fallback, 3000);
-      fetch(req).then(res => { clearTimeout(t); putCache(req, res); if (!done) { done = true; resolve(res); } })
+      fetch(req).then(r => { const res = clean(r); clearTimeout(t); putCache(req, res); if (!done) { done = true; resolve(res); } })
         .catch(() => { clearTimeout(t); fallback(); });
     }));
     return;
