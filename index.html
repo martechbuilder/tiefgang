@@ -505,6 +505,8 @@ body:has(#reader:not(.hidden)) #deep .rays{opacity:.7}
 #prain.on svg path{animation:rainFall 1.4s linear infinite}
 @keyframes rainFall{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-6}}
 #prain svg path{stroke-dasharray:none}
+@media (max-width:440px){#player{gap:3px;padding:7px 8px}#player .iconbtn{min-width:33px;width:33px;height:33px;font-size:11px}#player .iconbtn .ic{width:18px;height:18px}}
+#psleep{position:relative;color:var(--txt3)}#psleep.on{color:var(--accent-hi);filter:drop-shadow(0 0 6px rgba(72,208,236,.5))}#psleep span{position:absolute;right:1px;bottom:0;font-size:9.5px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--accent-hi)}
 #player .iconbtn{min-width:34px}
 .fxl{background:none!important}
 .fxl .gly{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
@@ -629,7 +631,7 @@ input,textarea,select{font-size:16px}
 <div id="minihead" aria-hidden="true"><span class="mt">Deep Dive</span><span class="md"><span id="mdepth">0 m</span><span class="anc" aria-hidden="true"><i class="rope" id="mrope"></i><svg viewBox="0 0 24 24"><path d="M12 5a2 2 0 100-4 2 2 0 000 4zM12 5v15M7 9h10M4 13a8 8 0 0016 0M4 13l-2 2M20 13l2 2"/></svg></span></span></div>
 <div id="intro" class="hidden"><canvas id="introc"></canvas><div class="iwm">Deep Dive</div><div class="isub" id="isub">Tauche ab …</div><i class="fisch p1 ifisch"></i><div class="iskip">Tippen zum Überspringen</div></div>
 <div id="fpop" class="hidden" role="status"><i class="fisch p4"></i><div class="fb"><div class="ft" id="fpt"></div><button class="fa hidden" id="fpa"></button></div></div>
-<div id="player" class="glass hidden"><audio id="gplay" preload="none"></audio><button id="pplay" class="iconbtn" aria-label="Abspielen"></button><div class="pm"><div class="pt" id="ptitle"></div><div class="pbar"><i id="pprog"></i></div><div class="ptime" id="ptime"></div></div><button id="pback" class="iconbtn" aria-label="15 Sekunden zurück">−15</button><button id="pfwd" class="iconbtn" aria-label="30 Sekunden vor">+30</button><button id="prain" class="iconbtn" aria-label="Regen im Hintergrund"><svg class="ic" viewBox="0 0 24 24"><path d="M7 15a4 4 0 01-.6-7.95A6 6 0 0118 8a3.5 3.5 0 01-.5 7H7zM8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg></button><button id="pclose" class="iconbtn" aria-label="Schließen">✕</button><audio id="rain" src="art/regen4.m4a" loop preload="none"></audio></div>
+<div id="player" class="glass hidden"><audio id="gplay" preload="none"></audio><button id="pplay" class="iconbtn" aria-label="Abspielen"></button><div class="pm"><div class="pt" id="ptitle"></div><div class="pbar"><i id="pprog"></i></div><div class="ptime" id="ptime"></div></div><button id="pback" class="iconbtn" aria-label="15 Sekunden zurück">−15</button><button id="pfwd" class="iconbtn" aria-label="30 Sekunden vor">+30</button><button id="prain" class="iconbtn" aria-label="Regen im Hintergrund"><svg class="ic" viewBox="0 0 24 24"><path d="M7 15a4 4 0 01-.6-7.95A6 6 0 0118 8a3.5 3.5 0 01-.5 7H7zM8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg></button><button id="psleep" class="iconbtn" aria-label="Sleeptimer"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><span></span></button><button id="pclose" class="iconbtn" aria-label="Schließen">✕</button><audio id="rain" src="art/regen5.m4a" loop preload="none"></audio></div>
 <script src="content.js"></script>
 <script>
 "use strict";
@@ -893,7 +895,7 @@ function vHome(){
   <div class="h-sec"><h2>Kategorien</h2></div>
   <div class="chips" style="flex-wrap:wrap;overflow:visible">${CAT_ORDER.filter(c=>BOOKS.some(b=>b.cat===c)).map(c=>`<button class="chip" data-go="cat" data-cat="${c}">${CATS[c].n}</button>`).join("")}</div>
   <p class="small" style="text-align:center;margin-top:26px">${BOOKS.length} Titel · ${totalCh} Häppchen · rund ${Math.round(BOOKS.reduce((a,b)=>a+b._min,0)/60)} Stunden Lesestoff</p>
-  <div style="text-align:center;margin-top:10px"><button class="chip" data-go="update">${ic(I.shuffle).replace('class="ic"','class="ic" style="width:14px;height:14px"')} Nach Updates suchen</button><div class="small" style="margin-top:8px;opacity:.6">Regengeräusch: „Garden rainfall“ von Lionel Allorge, Wikimedia Commons, Free Art License, bearbeitet.</div><div class="small" id="verline" style="margin-top:8px"></div><div class="small" style="margin-top:4px;opacity:.5" id="vdiag"></div></div>`;
+  <div style="text-align:center;margin-top:10px"><button class="chip" data-go="update">${ic(I.shuffle).replace('class="ic"','class="ic" style="width:14px;height:14px"')} Nach Updates suchen</button><div class="small" style="margin-top:8px;opacity:.6">Regengeräusch: „Garden rainfall“ von Lionel Allorge, Wikimedia Commons, Free Art License, bearbeitet (leiser, gedämpft).</div><div class="small" id="verline" style="margin-top:8px"></div><div class="small" style="margin-top:4px;opacity:.5" id="vdiag"></div></div>`;
 }
 function vDiscover(){
   const sn=allLoaded()?stuIndex().length:(window.TG_NSTU||0),pn=BOOKS.filter(b=>b.cat==="schluesselpaper").length;
@@ -1525,6 +1527,17 @@ let HID=0;document.addEventListener("visibilitychange",()=>{if(document.visibili
   const sync=()=>{if(S.rain&&!a.paused){if(r.paused)r.play().catch(()=>{});}else r.pause();};
   b.onclick=()=>{S.rain=!S.rain;save();ui();sync();toast(S.rain?"Regen an":"Regen aus");};
   ["play","playing","pause","ended"].forEach(ev=>a.addEventListener(ev,sync));ui();})();
+
+/* Sleeptimer: aus → 15 → 30 → 45 → 60 Min → Ende der Folge → aus */
+(function(){const a=document.getElementById("gplay"),r=document.getElementById("rain"),b=document.getElementById("psleep");if(!b)return;
+  const lab=b.querySelector("span"),OPTS=[0,15,30,45,60,-1];let i=0,end=0;
+  const ui=()=>{const o=OPTS[i];b.classList.toggle("on",o!==0);lab.textContent=o===-1?"E":o?String(Math.max(1,Math.ceil((end-Date.now())/60000))):"";
+    b.setAttribute("aria-label",o===0?"Sleeptimer":o===-1?"Sleeptimer: Ende der Folge":"Sleeptimer: noch "+lab.textContent+" Minuten");};
+  const set=k=>{i=k;end=OPTS[i]>0?Date.now()+OPTS[i]*60000:0;ui();};
+  b.onclick=()=>{set((i+1)%OPTS.length);const o=OPTS[i];toast(o===0?"Sleeptimer aus":o===-1?"Stoppt am Ende der Folge":"Stoppt in "+o+" Minuten");};
+  const tick=()=>{if(!end)return;if(Date.now()>=end){a.pause();r.pause();set(0);toast("Sleeptimer: Gute Nacht");}else ui();};
+  a.addEventListener("timeupdate",tick);setInterval(tick,10000);
+  a.addEventListener("ended",()=>{if(OPTS[i]===-1){r.pause();set(0);}});})();
 /* ================= Lebendige Kategorie-Symbole: Bildteile bewegen sich einzeln ================= */
 // Jedes Teil ist dieselbe Grafik, per clip-path auf einen Bereich beschnitten; darunter liegt die stark weichgezeichnete Grafik als Hintergrund.
 // Saubere Ebenen je Symbol (art/fx/<kat>-bg.webp + Teile <kat>-<n>.webp, aus tools/_design/layers.py): [Animation, Drehpunkt] je Teil
